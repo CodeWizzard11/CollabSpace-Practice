@@ -3,12 +3,12 @@ import projects from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
 import { X } from "lucide-react";
 
-const Explore = () => {
+const Explore = (props) => {
   const [searchItems, setSearchItems] = useState("");
   const [selectCategory, setSelectCategory] = useState("All Projects");
   const [sortOrder, setSortOrder] = useState("newest");
 
-  const filterProject = projects.filter((project) => {
+  const filterProject = props.projectList.filter((project) => {
     const matchSearch =
       project.title.toLowerCase().includes(searchItems.toLowerCase()) ||
       project.description.toLowerCase().includes(searchItems.toLowerCase()) ||

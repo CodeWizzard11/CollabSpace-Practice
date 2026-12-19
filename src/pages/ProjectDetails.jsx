@@ -1,9 +1,8 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import projects from "../data/projects";
-const ProjectDetails = () => {
+const ProjectDetails = ({projectList}) => {
   const { id } = useParams();
-  const findProjects = projects.find((project) => {
+  const findProjects = projectList.find((project) => {
     return project.id === Number(id);
   });
   if (!findProjects) {
@@ -13,7 +12,7 @@ const ProjectDetails = () => {
     <>
       <Link
         to="/explore"
-        className="mt-8 px-5 py-2 bg-violet-500 hover:bg-violet-600 text-white rounded-lg transition flex items-center gap-2"
+        className="w-fit mt-8 px-5 py-2 bg-violet-400 hover:bg-violet-500 text-white rounded-lg transition flex items-center gap-2"
       >
         <ArrowLeft size={24} /> Back to Explore
       </Link>
@@ -51,6 +50,7 @@ const ProjectDetails = () => {
           <p className="text-slate-300 mb-2">Creator: {findProjects.creator}</p>
 
           <p className="text-slate-300">Created: {findProjects.createdAt}</p>
+        <button className="bg-violet-500 hover:bg-violet-600 text-white p-3 rounded-xl mt-4">Edit Project</button>
         </div>
       </div>
     </>
